@@ -117,6 +117,12 @@ class CRUDAdminSettings(BaseSettings):
     CRUD_ADMIN_REDIS_SSL: bool = config("CRUD_ADMIN_REDIS_SSL", default=False)
 
 
+class StripeSettings(BaseSettings):
+    STRIPE_SECRET_KEY: str = config("STRIPE_SECRET_KEY", default="")
+    STRIPE_PUBLISHABLE_KEY: str = config("STRIPE_PUBLISHABLE_KEY", default="")
+    STRIPE_WEBHOOK_SECRET: str = config("STRIPE_WEBHOOK_SECRET", default="")
+
+
 class EnvironmentOption(Enum):
     LOCAL = "local"
     STAGING = "staging"
@@ -140,6 +146,7 @@ class Settings(
     RedisRateLimiterSettings,
     DefaultRateLimitSettings,
     CRUDAdminSettings,
+    StripeSettings,
     EnvironmentSettings,
 ):
     pass
