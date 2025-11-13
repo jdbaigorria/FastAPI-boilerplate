@@ -127,6 +127,19 @@ class EnvironmentSettings(BaseSettings):
     ENVIRONMENT: EnvironmentOption = config("ENVIRONMENT", default=EnvironmentOption.LOCAL)
 
 
+class StripeSettings(BaseSettings):
+    """Stripe payment provider settings"""
+    STRIPE_SECRET_KEY: str = config("STRIPE_SECRET_KEY", default="")
+    STRIPE_PUBLIC_KEY: str = config("STRIPE_PUBLIC_KEY", default="")
+    STRIPE_WEBHOOK_SECRET: str = config("STRIPE_WEBHOOK_SECRET", default="")
+
+
+class MercadoPagoSettings(BaseSettings):
+    """MercadoPago payment provider settings"""
+    MERCADOPAGO_ACCESS_TOKEN: str = config("MERCADOPAGO_ACCESS_TOKEN", default="")
+    MERCADOPAGO_PUBLIC_KEY: str = config("MERCADOPAGO_PUBLIC_KEY", default="")
+
+
 class Settings(
     AppSettings,
     SQLiteSettings,
@@ -141,6 +154,8 @@ class Settings(
     DefaultRateLimitSettings,
     CRUDAdminSettings,
     EnvironmentSettings,
+    StripeSettings,
+    MercadoPagoSettings,
 ):
     pass
 
